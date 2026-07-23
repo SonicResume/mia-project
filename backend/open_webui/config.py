@@ -956,6 +956,20 @@ VALKEY_HNSW_EF_CONSTRUCTION = int(os.getenv('VALKEY_HNSW_EF_CONSTRUCTION', '200'
 VALKEY_HNSW_EF_RUNTIME = int(os.getenv('VALKEY_HNSW_EF_RUNTIME', '10'))
 
 ####################################
+# Email
+####################################
+
+SMTP_ENABLED = os.getenv("SMTP_ENABLED", "False").lower() == "true"
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USERNAME = os.getenv("SMTP_USERNAME", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_FROM_EMAIL = os.getenv("SMTP_FROM_EMAIL", "")
+SMTP_FROM_NAME = os.getenv("SMTP_FROM_NAME", "")
+SMTP_SECURITY = os.getenv("SMTP_SECURITY", "starttls")
+ENABLE_PASSWORD_RESET = os.getenv("ENABLE_PASSWORD_RESET", "False").lower() == "true"
+
+####################################
 # Information Retrieval (RAG)
 ####################################
 

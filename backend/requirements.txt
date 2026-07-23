@@ -14,7 +14,7 @@ authlib==1.6.10
 
 requests==2.33.1
 aiohttp==3.13.5 # do not update to 3.13.3 - broken
-async-timeout==5.0.1
+async-timeout==4.0.3
 aiocache==0.12.3
 aiofiles==25.1.0
 starlette-compress==1.7.0
@@ -79,7 +79,7 @@ nltk==3.9.3
 Markdown==3.10.2
 beautifulsoup4==4.14.3
 pypandoc==1.16.2
-pandas==3.0.1
+pandas==2.2.3
 openpyxl==3.1.5
 pyxlsb==1.0.10
 xlrd==2.0.2
@@ -93,7 +93,7 @@ opencv-python-headless==4.13.0.92
 rapidocr-onnxruntime==1.4.4
 rank-bm25==0.2.2
 
-onnxruntime==1.24.3
+onnxruntime==1.23.2
 faster-whisper==1.2.1
 
 black==26.3.1

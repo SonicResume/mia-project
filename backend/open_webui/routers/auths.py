@@ -7,6 +7,7 @@ import re
 import time
 import urllib
 import uuid
+import secrets
 from ssl import CERT_NONE, CERT_REQUIRED, PROTOCOL_TLS
 from typing import List, Optional
 
@@ -73,6 +74,9 @@ from open_webui.utils.auth import (
     validate_password,
     verify_password,
 )
+
+from pydantic import BaseModel
+
 from open_webui.utils.groups import apply_default_group_assignment
 from open_webui.utils.misc import parse_duration, validate_email_format
 from open_webui.utils.oauth import auth_manager_config
@@ -81,6 +85,16 @@ from open_webui.utils.redis import get_redis_client
 from open_webui.utils.webhook import post_webhook
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from open_webui.config import (
+    ENABLE_LDAP,
+    ENABLE_OAUTH_SIGNUP,
+    ENABLE_PASSWORD_AUTH,
+    WEBUI_URL,
+)
+
+from open_webui.utils.email import send_email
+from open_webui.utils.email import send_reset_email
 
 router = APIRouter()
 
@@ -278,17 +292,15 @@ async def update_timezone(
 ############################
 # Update Password
 ############################
-
-
 @router.post('/update/password', response_model=bool)
 async def update_password(
     form_data: UpdatePasswordForm,
     session_user=Depends(get_current_user),
     db: AsyncSession = Depends(get_async_session),
 ):
-    # Trusted-header auth mode delegates passwords to the reverse proxy
     if WEBUI_AUTH_TRUSTED_EMAIL_HEADER:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, detail=ERROR_MESSAGES.ACTION_PROHIBITED)
+
     if session_user:
         user = await Auths.authenticate_user(
             session_user.email,
@@ -301,14 +313,53 @@ async def update_password(
                 validate_password(form_data.new_password)
             except Exception as e:
                 raise HTTPException(400, detail=str(e))
+
             hashed = get_password_hash(form_data.new_password)
-            return await Auths.update_user_password_by_id(user.id, hashed, db=db)
+
+            return await Auths.update_user_password_by_id(
+                user.id,
+                hashed,
+                db=db
+            )
         else:
             raise HTTPException(400, detail=ERROR_MESSAGES.INCORRECT_PASSWORD)
-    else:
-        raise HTTPException(400, detail=ERROR_MESSAGES.INVALID_CRED)
 
+    raise HTTPException(400, detail=ERROR_MESSAGES.INVALID_CRED)
 
+############################
+#  RESET PASSWORD
+############################
+
+@router.post('/password/reset')
+async def password_reset(
+    form_data: dict,
+    db: AsyncSession = Depends(get_async_session),
+):
+    email = form_data.get("email")
+
+    if not email:
+        raise HTTPException(400, detail="Email required")
+
+    user = await Users.get_user_by_email(email, db=db)
+
+    # Always return success to avoid exposing users
+    if not user:
+        return {
+            "success": True,
+            "message": "If the email exists, a reset link will be sent."
+        }
+
+    reset_url = "https://chat.justiceoncall.ca/reset-password"
+
+    send_reset_email(
+        user.email,
+        reset_url
+    )
+
+    return {
+        "success": True,
+        "message": "Reset link sent."
+    }
 ############################
 # LDAP Authentication
 ############################

@@ -1,0 +1,2 @@
+import"../chunks/CWj6FrbW.js";import"../chunks/69_IOA4Y.js";import{p as r,b as e,s as m,e as i}from"../chunks/D0X2hsvn.js";import{i as n}from"../chunks/B3SQT2iN.js";import{p as c}from"../chunks/qh0gBw_k.js";import{C as f}from"../chunks/xos4pjss.js";function l(o,p){r(p,!1);const t=()=>i(c,"$page",s),[s,a]=m();n(),f(o,{get chatIdProp(){return t().params.id}}),e(),a()}export{l as component};
+//# sourceMappingURL=23.CQMGhLpY.js.map

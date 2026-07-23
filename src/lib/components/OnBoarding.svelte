@@ -19,10 +19,10 @@
 
 			if (isDarkMode) {
 				const darkImage = new Image();
-				darkImage.src = `${WEBUI_BASE_URL}/static/favicon-dark.png`;
+				darkImage.src = `${WEBUI_BASE_URL}/favicon-dark.png`;
 
 				darkImage.onload = () => {
-					logo.src = `${WEBUI_BASE_URL}/static/favicon-dark.png`;
+					logo.src = `${WEBUI_BASE_URL}/favicon-dark.png`;
 					logo.style.filter = ''; // Ensure no inversion is applied if splash-dark.png exists
 				};
 
@@ -68,16 +68,16 @@
 					<Marquee
 						duration={5000}
 						words={[
-							$i18n.t('Explore the cosmos'),
-							$i18n.t('Unlock mysteries'),
-							$i18n.t('Chart new frontiers'),
-							$i18n.t('Dive into knowledge'),
-							$i18n.t('Discover wonders'),
-							$i18n.t('Ignite curiosity'),
-							$i18n.t('Forge new paths'),
-							$i18n.t('Unravel secrets'),
-							$i18n.t('Pioneer insights'),
-							$i18n.t('Embark on adventures')
+                                                        $i18n.t('Explore legal intelligence'),
+							$i18n.t('Analyze legal documents'),
+							$i18n.t('Draft with confidence'),
+							$i18n.t('Understand the law'),
+							$i18n.t('Prepare professional reports'),
+							$i18n.t('Extract critical facts'),
+							$i18n.t('Build stronger cases'),
+							$i18n.t('Review documents faster'),
+							$i18n.t('Access legal knowledge'),
+  							$i18n.t('Empower justice with AI')
 						]}
 					/>
 
