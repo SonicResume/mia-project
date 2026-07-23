@@ -29,3 +29,4 @@ backend/open_webui/frontend/
 *.backup
 # Svelte generated
 .svelte-kit/
+backend/build/
