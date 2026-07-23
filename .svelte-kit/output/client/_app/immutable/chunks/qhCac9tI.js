@@ -1,2 +1,0 @@
-const _="Justice On Call AI",t="",e=`${t}/api/v1`,s=`${t}/ollama`,a=`${t}/openai`,A=`${t}/api/v1/audio`,o=`${t}/api/v1/images`,i=`${t}/api/v1/retrieval`,I="0.9.6",n="dev-build",E={file_context:!0,vision:!0,file_upload:!0,web_search:!0,image_generation:!0,code_interpreter:!0,terminal:!0,citations:!0,status_updates:!0,usage:void 0,builtin_tools:!0},r=1e3;export{A,E as D,o as I,a as O,r as P,i as R,I as W,e as a,t as b,_ as c,s as d,n as e};
-//# sourceMappingURL=qhCac9tI.js.map
