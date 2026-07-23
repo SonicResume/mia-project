@@ -30,3 +30,4 @@ backend/open_webui/frontend/
 # Svelte generated
 .svelte-kit/
 backend/build/
+backend/build
