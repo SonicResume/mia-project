@@ -1,10 +1,9 @@
 #!/bin/bash
 
 cd /home/studi/MIA_PROJECT/backend
-unset DATA_DIR
 
 set -a
-source .env
+source ../.env
 set +a
 
 source venv/bin/activate
