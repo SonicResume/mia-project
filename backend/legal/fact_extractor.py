@@ -297,15 +297,11 @@ def extract_facts(text):
 
 
         "parties": {
-
-            "plaintiff":
-                plaintiff,
-
-            "defendant":
-                defendant
-
-        },
-
+            "applicant": plaintiff,
+            "respondent": defendant,
+            "plaintiff": plaintiff,
+            "defendant": defendant
+       },
 
         "dates":
             extract_dates(text),

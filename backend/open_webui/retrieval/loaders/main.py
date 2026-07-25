@@ -23,6 +23,7 @@ from open_webui.retrieval.loaders.external_document import ExternalDocumentLoade
 from open_webui.retrieval.loaders.mineru import MinerULoader
 from open_webui.retrieval.loaders.mistral import MistralLoader
 from open_webui.retrieval.loaders.paddleocr_vl import PaddleOCRVLLoader
+from unstructured.partition.auto import partition
 
 logging.basicConfig(stream=sys.stdout, level=GLOBAL_LOG_LEVEL)
 log = logging.getLogger(__name__)
@@ -223,7 +224,25 @@ class DoclingLoader:
                 except Exception:
                     error_msg += f' - {r.text}'
             raise Exception(f'Error calling Docling: {error_msg}')
+class UnstructuredDocxLoader:
+    def __init__(self, file_path):
+        self.file_path = file_path
 
+    def load(self):
+        elements = partition(filename=self.file_path)
+
+        text = "\n".join(
+            str(e)
+            for e in elements
+            if str(e).strip()
+        )
+
+        return [
+            Document(
+                page_content=text,
+                metadata={"source": self.file_path}
+            )
+        ]
 
 class Loader:
     def __init__(self, engine: str = '', **kwargs):
@@ -587,7 +606,7 @@ class Loader:
                 file_content_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
                 or file_ext == 'docx'
             ):
-                loader = Docx2txtLoader(file_path)
+                loader = UnstructuredDocxLoader(file_path)
             elif file_ext == 'doc' or file_content_type == 'application/msword':
                 try:
                     from langchain_community.document_loaders import UnstructuredWordDocumentLoader
