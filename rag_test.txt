@@ -1,0 +1,6 @@
+MIA RAG TEST DOCUMENT
+
+The project codename is BLUE-ORBIT-2026.
+
+The main AI assistant is called MIA.
+The system uses Open WebUI with local retrieval augmented generation.

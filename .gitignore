@@ -16,7 +16,8 @@ models/
 venv/
 __pycache__/
 *.pyc
-
+venv_backup/
+.env
 # Node
 node_modules/
 
@@ -27,3 +28,13 @@ backend/open_webui/frontend/
 
 # Temporary backups
 *.backup
+node_modules/
+.svelte-kit/
+build/
+dist/
+venv/
+venv_backup/
+venv_broken/
+__pycache__/
+*.pyc
+.env
