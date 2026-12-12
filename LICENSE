@@ -1,51 +1,128 @@
-Open WebUI License
+# MIA PROPRIETARY SOFTWARE LICENSE
 
-Copyright (c) 2023- Open WebUI Inc. [Created by Timothy Jaeryang Baek]
+Copyright (c) 2026 SonicResume Group.
 All rights reserved.
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
+## 1. Ownership and Intellectual Property
 
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.
+MIA is developed and maintained by SonicResume Group.
 
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
+All original software components, proprietary integrations,
+branding, trademarks, designs, documentation, business
+systems, workflows and independently developed technologies
+created and owned by SonicResume Group remain its exclusive
+intellectual property.
 
-3. Neither the name of the copyright holder nor the names of its
-   contributors may be used to endorse or promote products derived from
-   this software without specific prior written permission.
+## 2. Grant of License
 
-4. Notwithstanding any other provision of this License, and as a material
-   condition of the rights granted herein, licensees are strictly prohibited
-   from altering, removing, obscuring, or replacing any "Open WebUI"
-   branding, including but not limited to the name, logo, or any visual,
-   textual, or symbolic identifiers that distinguish the software and its
-   interfaces, in any deployment or distribution, except in the following
-   circumstances: (i) deployments or distributions where the total number
-   of end users (defined as individual natural persons with direct access
-   to the application) does not exceed fifty (50) within any rolling
-   thirty (30) day period; (ii) the licensee has obtained specific prior
-   written permission from the copyright holder; or (iii) where the
-   licensee has obtained a duly executed enterprise license expressly
-   permitting such modification. For all other cases, any removal or
-   alteration of the "Open WebUI" branding shall constitute a material
-   breach of license.
+Subject to compliance with this License and applicable
+subscription or service agreements, SonicResume Group grants
+authorized users a limited, non-exclusive, non-transferable
+and revocable license to access and use its proprietary
+software and services.
 
-Materials governed by prior licenses retain those original license
-terms, as specified in LICENSE_HISTORY.
+No ownership rights are transferred to the user.
 
-By contributing to this project, you agree to the project's Contributor
-License Agreement (CONTRIBUTOR_LICENSE_AGREEMENT).
+## 3. Commercial Use
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Commercial access to MIA is governed by the applicable
+subscription, enterprise or service agreement issued by
+SonicResume Group.
+
+Billing, subscriptions, account entitlements and usage
+management are administered through NOAH Command Center
+where integrated.
+
+## 4. Restrictions
+
+Except where expressly authorized by SonicResume Group
+or permitted under applicable law or third-party licenses,
+users shall not:
+
+- Copy or redistribute proprietary software components.
+- Sell, sublicense or resell unauthorized access.
+- Misappropriate proprietary source code or technology.
+- Remove SonicResume Group copyright notices.
+- Circumvent authentication or subscription controls.
+- Use proprietary branding without authorization.
+- Interfere with the security or operation of the platform.
+
+## 5. Third-Party Software
+
+MIA incorporates third-party software, including components
+derived from Open WebUI.
+
+Such components remain subject to their respective licenses,
+copyright notices and applicable attribution requirements.
+
+Nothing in this License supersedes, restricts or modifies
+rights or obligations established under those licenses.
+
+SonicResume Group does not claim ownership of third-party
+intellectual property.
+
+## 6. User Content and Data
+
+Users retain ownership of their original content and data.
+
+Users grant SonicResume Group only those permissions
+reasonably necessary to process their content and provide
+the requested services, subject to applicable privacy
+policies and legal requirements.
+
+## 7. Artificial Intelligence
+
+AI-generated responses may contain inaccuracies or omissions.
+
+Users are responsible for independently verifying outputs
+before relying upon them for legal, financial, medical,
+professional or other consequential decisions.
+
+## 8. Warranty Disclaimer
+
+To the maximum extent permitted by applicable law, the
+proprietary software and services are provided "AS IS"
+and "AS AVAILABLE", without express or implied warranties.
+
+## 9. Limitation of Liability
+
+To the maximum extent permitted by applicable law,
+SonicResume Group shall not be liable for indirect,
+incidental, consequential or special damages arising
+from the use or inability to use its proprietary software.
+
+Nothing in this License excludes liability or statutory
+rights that cannot lawfully be excluded.
+
+## 10. Termination
+
+SonicResume Group may suspend or terminate proprietary
+software access for material violations of applicable
+license or service agreements, subject to applicable law.
+
+## 11. Governing Law
+
+This License shall be governed by the applicable laws
+of Ontario and the federal laws of Canada, subject to
+mandatory consumer protection and jurisdictional rights.
+
+## 12. Reservation of Rights
+
+All rights in proprietary materials not expressly granted
+under this License are reserved by SonicResume Group.
+
+## 13. Contact
+
+SonicResume Group — Digital Engineering
+
+Website: https://sonicresume.com
+Contact: https://sonicresume.com/contact
+
+We engineer digital solutions.
+EOF
+
+git add LICENSE-MIA.md
+
+git commit -m "Add SonicResume Group proprietary MIA license"
+
+git push -u origin render-production
