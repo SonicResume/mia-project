@@ -1,4 +1,3 @@
-
 # MIA — Intelligent AI Workspace
 
 ### Developed by SonicResume Group — Digital Engineering
@@ -83,10 +82,3 @@ are maintained by SonicResume Group.
 **SONICRESUME GROUP — DIGITAL ENGINEERING**
 
 We engineer digital solutions.
-EOF
-
-git add README.md
-
-git commit -m "Add MIA platform documentation"
-
-git push -u origin render-production
