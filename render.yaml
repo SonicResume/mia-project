@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: mia
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: FRONTEND_BUILD_DIR
+        value: /app/build
+      - key: PORT
+        value: "8080"
+      - key: DATA_DIR
+        value: /app/backend/data
+      - key: WEBUI_SECRET_KEY
+        sync: false
+      - key: WEBUI_AUTH
+        value: "true"
+      - key: ENABLE_SIGNUP
+        value: "false"
+      - key: ENABLE_OLLAMA_API
+        value: "true"
+      - key: OLLAMA_BASE_URL
+        value: "https://api.justiceoncall.ca"
+      - key: OFFLINE_MODE
+        value: "true"
+      - key: HF_HUB_OFFLINE
+        value: "1"
+      - key: TRANSFORMERS_OFFLINE
+        value: "1"
+      - key: RAG_EMBEDDING_ENGINE
+        value: "ollama"
+      - key: RAG_EMBEDDING_MODEL
+        value: "nomic-embed-text:latest"
+      - key: RAG_OLLAMA_BASE_URL
+        value: "https://api.justiceoncall.ca"
+      - key: RAG_EMBEDDING_MODEL_AUTO_UPDATE
+        value: "false"
+      - key: WHISPER_MODEL_AUTO_UPDATE
+        value: "false"
+      - key: RAG_OLLAMA_API_KEY
+        sync: false
+      - key: MIA_OLLAMA_API_KEY
+        sync: false
+    disk:
+      name: mia-data
+      mountPath: /app/backend/data
+      sizeGB: 10

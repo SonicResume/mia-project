@@ -1,0 +1,5 @@
+FROM ava-legal:latest
+
+PARAMETER num_gpu 0
+PARAMETER num_thread 8
+PARAMETER num_ctx 4096
