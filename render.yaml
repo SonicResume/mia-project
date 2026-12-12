@@ -21,7 +21,7 @@ services:
       - key: ENABLE_OLLAMA_API
         value: "true"
       - key: OLLAMA_BASE_URL
-        value: "https://api.justiceoncall.ca"
+        value: "https://mia-api.justiceoncall.ca"
       - key: OFFLINE_MODE
         value: "true"
       - key: HF_HUB_OFFLINE
@@ -33,7 +33,7 @@ services:
       - key: RAG_EMBEDDING_MODEL
         value: "nomic-embed-text:latest"
       - key: RAG_OLLAMA_BASE_URL
-        value: "https://api.justiceoncall.ca"
+        value: "https://mia-api.justiceoncall.ca"
       - key: RAG_EMBEDDING_MODEL_AUTO_UPDATE
         value: "false"
       - key: WHISPER_MODEL_AUTO_UPDATE
