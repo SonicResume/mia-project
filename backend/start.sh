@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+
+python3 "$(dirname "${BASH_SOURCE[0]}")/ava_full_restore.py" || exit 1
+
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
