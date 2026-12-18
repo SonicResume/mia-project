@@ -57,7 +57,7 @@
     <meta name="description" content="Affordable AI legal information, legal research, document drafting, multilingual translation, document analysis and business automation." />
 </svelte:head>
 
-<div class="mia-top"><a class="brand" href="/welcome.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c44b08"/><path d="M9 10h18L15 25H9l12-15M19 25h8" fill="none" stroke="white" stroke-width="3"/></svg>AVA Workspace</a><nav aria-label="Main"><a href="/welcome.html">Home</a><a href="/about.html">About</a><a href="/welcome.html#request">Services</a><a href="/pricing" aria-current="page">Pricing</a>{#if $user}<a class="login" href="/">Back to Chat</a>{:else}<a class="login" href="/auth">Sign in ↗</a>{/if}</nav></div>
+<div class="mia-top"><a class="brand" href="/welcome.html"><img src="/ava-icon.png" alt="AVA Workspace" width="36" height="36" />AVA Workspace</a><nav aria-label="Main"><a href="/welcome.html">Home</a><a href="/about.html">About</a><a href="/welcome.html#request">Services</a><a href="/pricing" aria-current="page">Pricing</a>{#if $user?.id}<a class="login" href="/">Back to Chat</a>{:else}<a class="login" href="/auth">Sign In</a>{/if}</nav></div>
 <main class="pricing">
 
     <div class="content">
