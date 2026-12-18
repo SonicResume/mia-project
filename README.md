@@ -1,19 +1,42 @@
-# MIA — Justice On Call AI
+
+# AVA Workspace — AI Legal Assistant
+
+A SonicResume Group application.
 
 ## Overview
 
-MIA (Justice On Call AI) is a private AI assistant platform built for legal workflows, research, drafting, and secure knowledge assistance.
+AVA Workspace is an AI-powered legal productivity
+platform designed to support legal research,
+document analysis, drafting and professional workflows.
 
 ## Features
 
-- AI chat assistant
-- Legal drafting support
-- Document assistance
+- AI legal assistant
+- Legal research and drafting support
+- Document analysis and assistance
 - Custom AI models
 - Private self-hosted deployment
 - Ollama model integration
-- Custom branding and interface
+- Professional workspace interface
+- Secure account authentication
+
+## Legal Disclaimer
+
+AVA Workspace provides AI-assisted information
+and productivity tools. It does not replace
+professional legal advice or representation.
 
 ## Deployment
 
-Project location:
+Production branch: render-production
+
+## Ownership
+
+Copyright © 2026 SonicResume Group.
+All rights reserved.
+EOF
+
+git add -A
+git commit -m "Finalize AVA Workspace branding and documentation"
+git push origin render-production
+git status
