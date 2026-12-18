@@ -185,6 +185,12 @@ if frontend_favicon.exists():
     except Exception as e:
         logging.error(f'An error occurred: {e}')
 
+frontend_logo = FRONTEND_BUILD_DIR / 'ava-icon.png'
+
+if frontend_logo.exists():
+    STATIC_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(frontend_logo, STATIC_DIR / 'logo.png')
+
 frontend_splash = FRONTEND_BUILD_DIR / 'static' / 'splash.png'
 
 if frontend_splash.exists():
