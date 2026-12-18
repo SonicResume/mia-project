@@ -1686,6 +1686,8 @@ async def chat_completion(
         model_info = None
         if not model_item.get('direct', False):
             if model_id not in request.app.state.MODELS:
+                await get_all_models(request, refresh=True, user=user)
+            if model_id not in request.app.state.MODELS:
                 raise Exception('Model not found')
 
             model = request.app.state.MODELS[model_id]
@@ -1713,6 +1715,8 @@ async def chat_completion(
         # Check base model existence for custom models
         if model_info and model_info.base_model_id:
             base_model_id = model_info.base_model_id
+            if base_model_id not in request.app.state.MODELS:
+                await get_all_models(request, refresh=True, user=user)
             if base_model_id not in request.app.state.MODELS:
                 if ENABLE_CUSTOM_MODEL_FALLBACK:
                     default_models = (request.app.state.config.DEFAULT_MODELS or '').split(',')
