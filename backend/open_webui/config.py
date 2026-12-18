@@ -176,6 +176,9 @@ for file_path in (FRONTEND_BUILD_DIR / 'static').glob('**/*'):
 
 frontend_favicon = FRONTEND_BUILD_DIR / 'static' / 'favicon.png'
 
+if not frontend_favicon.exists():
+    frontend_favicon = FRONTEND_BUILD_DIR / 'ava-icon.png'
+
 if frontend_favicon.exists():
     try:
         shutil.copyfile(frontend_favicon, STATIC_DIR / 'favicon.png')
