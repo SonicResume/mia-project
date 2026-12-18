@@ -6,7 +6,7 @@
             price: '0',
             period: 'Forever',
             features: [
-                'Access to Ava',
+                'Access to AI assistants',
                 '10 AI messages total',
                 'Basic legal information',
                 'No credit card required'
