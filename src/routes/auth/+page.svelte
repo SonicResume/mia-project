@@ -65,27 +65,27 @@
 
 
 <svelte:head>
-    <title>{$WEBUI_NAME}</title>
+    <title>Sign In | AVA Workspace</title>
 </svelte:head>
 
 
-<div class="w-full h-screen flex items-center justify-center bg-white dark:bg-black">
+<div class="w-full h-screen flex items-center justify-center bg-[#FFF8F3]">
 
     <div class="w-full max-w-md px-8">
 
         <div class="flex justify-center mb-8">
             <img
-                src="{WEBUI_BASE_URL}/favicon.png"
-                class="w-24 h-24 rounded-full"
+                src="/ava-icon.png?v=20"
+                class="w-36 h-36 object-contain rounded-2xl"
                 alt="logo"
             />
         </div>
 
 
-        <h1 class="text-2xl text-center text-black dark:text-white mb-6">
+        <h1 class="text-2xl font-semibold text-center text-[#A63D08] mb-6">
             {mode === 'signin'
                 ? $i18n.t('Sign in to {{WEBUI_NAME}}',
-                    {WEBUI_NAME:$WEBUI_NAME})
+                    {WEBUI_NAME:'AVA Workspace'})
                 : $i18n.t('Create Account')}
         </h1>
 
@@ -98,7 +98,7 @@
             {#if mode === 'signup'}
 
                 <input
-                    class="w-full p-3 rounded bg-gray-100 dark:bg-gray-900"
+                    class="w-full p-3 rounded-lg bg-white text-[#292524] border border-[#E8C4AC] focus:outline-none focus:border-[#A63D08]"
                     placeholder="Name"
                     bind:value={name}
                     required
@@ -108,7 +108,7 @@
 
 
             <input
-                class="w-full p-3 rounded bg-gray-100 dark:bg-gray-900"
+                class="w-full p-3 rounded-lg bg-white text-[#292524] border border-[#E8C4AC] focus:outline-none focus:border-[#A63D08]"
                 type="email"
                 placeholder="Email"
                 bind:value={email}
@@ -117,7 +117,7 @@
 
 
             <input
-                class="w-full p-3 rounded bg-gray-100 dark:bg-gray-900"
+                class="w-full p-3 rounded-lg bg-white text-[#292524] border border-[#E8C4AC] focus:outline-none focus:border-[#A63D08]"
                 type="password"
                 placeholder="Password"
                 bind:value={password}
@@ -128,7 +128,7 @@
             {#if mode === 'signup'}
 
                 <input
-                    class="w-full p-3 rounded bg-gray-100 dark:bg-gray-900"
+                    class="w-full p-3 rounded-lg bg-white text-[#292524] border border-[#E8C4AC] focus:outline-none focus:border-[#A63D08]"
                     type="password"
                     placeholder="Confirm Password"
                     bind:value={confirmPassword}
@@ -139,7 +139,7 @@
 
 
             <button
-                class="w-full py-3 rounded-full bg-gray-700/10 hover:bg-gray-700/20 text-black dark:text-white"
+                class="w-full py-3 rounded-full bg-[#A63D08] hover:bg-[#843006] text-white font-semibold"
                 type="submit"
             >
                 {mode === 'signin'
@@ -156,7 +156,7 @@
             <div class="text-center mt-4">
 
                 <button
-                    class="underline text-sm"
+                    class="underline text-sm text-[#A63D08]"
                     on:click={() => goto('/auth/reset-password')}
                 >
                     Forgot password?
@@ -175,7 +175,7 @@
 
 
             <button
-                class="underline ml-1"
+                class="underline ml-1 text-[#A63D08] font-semibold"
                 on:click={() =>
                     mode = mode === 'signin'
                     ? 'signup'
