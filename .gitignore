@@ -358,3 +358,9 @@ models/
 /build-reliability-v2/
 
 /First-Time-Landlord-Package/
+
+# Include application model source code
+!src/lib/apis/models/
+!src/lib/apis/models/**
+!backend/open_webui/models/
+!backend/open_webui/models/**/*.py
