@@ -1,8 +1,8 @@
-# MIA — Intelligent AI Workspace
+# AVA Workspace — AI Legal Assistant
 
 ### Developed by SonicResume Group — Digital Engineering
 
-MIA is a customized artificial intelligence workspace designed
+AVA Workspace is a customized artificial intelligence workspace designed
 for professional productivity, research, document analysis,
 creative development and intelligent automation.
 
@@ -20,7 +20,7 @@ creative development and intelligent automation.
 
 ## Infrastructure
 
-MIA uses a modular architecture designed to separate
+AVA Workspace uses a modular architecture designed to separate
 application hosting from AI model processing.
 
 | Component | Technology |
@@ -60,13 +60,13 @@ environment variables and must never be committed to Git.
 
 ## Official Platforms
 
-- MIA Chat: https://chat.justiceoncall.ca
+- AVA Workspace Chat: https://chat.justiceoncall.ca
 - Justice On Call: https://justiceoncall.ca
 - SonicResume Group: https://sonicresume.com
 
 ## Development and Attribution
 
-MIA is a customized distribution built upon Open WebUI.
+AVA Workspace is a customized distribution built upon Open WebUI.
 
 Upstream project:
 https://github.com/open-webui/open-webui
@@ -74,7 +74,7 @@ https://github.com/open-webui/open-webui
 Original upstream licensing, copyright and applicable
 attribution requirements remain in effect.
 
-MIA-specific development, integrations and customizations
+AVA Workspace-specific development, integrations and customizations
 are maintained by SonicResume Group.
 
 ---
