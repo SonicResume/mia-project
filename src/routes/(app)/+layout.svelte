@@ -169,7 +169,7 @@
 		}
 
 		// Fetch terminal servers the user has access to (for FileNav + terminal_id)
-		const systemTerminals = await getTerminalServers(localStorage.token);
+		const systemTerminals: Awaited<ReturnType<typeof getTerminalServers>> = [];
 		if (systemTerminals.length > 0) {
 			// Store with proxy URL and session key for FileNav file browsing
 			const terminalEntries = systemTerminals.map((t) => ({
