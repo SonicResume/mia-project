@@ -46,6 +46,7 @@ with tempfile.TemporaryDirectory(dir=data.parent) as tmp:
 
     print("Downloading complete AVA workspace...", flush=True)
 
+    request.add_header("User-Agent", "AVA-Workspace/1.0")
     with urllib.request.urlopen(request, timeout=120) as response:
         with archive.open("wb") as output:
             while chunk := response.read(1024 * 1024):
