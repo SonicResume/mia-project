@@ -28,11 +28,6 @@ from fastapi import (
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_core.documents import Document
-from langchain_text_splitters import (
-    MarkdownHeaderTextSplitter,
-    RecursiveCharacterTextSplitter,
-    TokenTextSplitter,
-)
 from open_webui.config import (
     DEFAULT_LOCALE,
     ENV,
@@ -1411,6 +1406,7 @@ def save_docs_to_vector_db(
         if request.app.state.config.ENABLE_MARKDOWN_HEADER_TEXT_SPLITTER:
             log.info('Using markdown header text splitter')
             # Define headers to split on - covering most common markdown header levels
+            from langchain_text_splitters import MarkdownHeaderTextSplitter
             markdown_splitter = MarkdownHeaderTextSplitter(
                 headers_to_split_on=[
                     ('#', 'Header 1'),
@@ -1440,6 +1436,7 @@ def save_docs_to_vector_db(
                 docs = merge_docs_to_target_size(request, docs)
 
         if request.app.state.config.TEXT_SPLITTER in ['', 'character']:
+            from langchain_text_splitters import RecursiveCharacterTextSplitter
             text_splitter = RecursiveCharacterTextSplitter(
                 chunk_size=request.app.state.config.CHUNK_SIZE,
                 chunk_overlap=request.app.state.config.CHUNK_OVERLAP,
@@ -1450,6 +1447,7 @@ def save_docs_to_vector_db(
             log.info(f'Using token text splitter: {request.app.state.config.TIKTOKEN_ENCODING_NAME}')
 
             tiktoken.get_encoding(str(request.app.state.config.TIKTOKEN_ENCODING_NAME))
+            from langchain_text_splitters import TokenTextSplitter
             text_splitter = TokenTextSplitter(
                 encoding_name=str(request.app.state.config.TIKTOKEN_ENCODING_NAME),
                 chunk_size=request.app.state.config.CHUNK_SIZE,

@@ -13,11 +13,6 @@ from urllib.parse import quote
 import aiohttp
 import requests
 from huggingface_hub import snapshot_download
-from langchain_classic.retrievers import (
-    ContextualCompressionRetriever,
-    EnsembleRetriever,
-)
-from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
 from open_webui.config import (
     RAG_EMBEDDING_CONTENT_PREFIX,
@@ -378,6 +373,12 @@ async def query_doc_with_hybrid_search(
         ]
 
         bm25_texts = get_enriched_texts(collection_result) if enable_enriched_texts else original_texts
+
+        from langchain_classic.retrievers import (
+            ContextualCompressionRetriever,
+            EnsembleRetriever,
+        )
+        from langchain_community.retrievers import BM25Retriever
 
         bm25_retriever = BM25Retriever.from_texts(
             texts=bm25_texts,
