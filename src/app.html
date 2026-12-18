@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 	<head>
+<script data-noah-welcome>
+if (location.pathname === '/' && !location.search && !location.hash) {
+  let signedIn = false;
+  try { signedIn = !!localStorage.getItem('token'); } catch {}
+  if (!signedIn) location.replace('/welcome.html');
+}
+</script>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/png" href="/favicon.png" crossorigin="use-credentials" />
 		<link

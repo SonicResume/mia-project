@@ -1,12 +1,12 @@
 import { browser, dev } from '$app/environment';
 // import { version } from '../../package.json';
 
-export const APP_NAME = 'Justice On Call AI';
+export const APP_NAME = 'AVA Workspace';
 
 export const WEBUI_HOSTNAME = browser ? (dev ? `${location.hostname}:8080` : ``) : '';
 export const WEBUI_BASE_URL = (
     import.meta.env.VITE_API_URL ||
-    (browser && dev ? `http://${WEBUI_HOSTNAME}` : '')
+    ''
 ).replace(/\/+$/, '');
 export const WEBUI_API_BASE_URL = `${WEBUI_BASE_URL}/api/v1`;
 

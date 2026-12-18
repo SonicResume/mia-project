@@ -3018,6 +3018,9 @@ def swagger_ui_html(*args, **kwargs):
 
 applications.get_swagger_ui_html = swagger_ui_html
 
+from open_webui.mia_contact import router as mia_contact_router
+app.include_router(mia_contact_router)
+
 if os.path.exists(FRONTEND_BUILD_DIR):
     mimetypes.add_type('text/javascript', '.js')
     app.mount(

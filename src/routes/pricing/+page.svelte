@@ -53,19 +53,12 @@
 </script>
 
 <svelte:head>
-    <title>Justice On Call — AI Assistant Pricing</title>
+    <title>AVA Workspace — AI Assistant Pricing</title>
     <meta name="description" content="Affordable AI legal information, legal research, document drafting, multilingual translation, document analysis and business automation." />
 </svelte:head>
 
+<div class="mia-top"><a class="brand" href="/welcome.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c44b08"/><path d="M9 10h18L15 25H9l12-15M19 25h8" fill="none" stroke="white" stroke-width="3"/></svg>AVA Workspace</a><nav aria-label="Main"><a href="/welcome.html">Home</a><a href="/about.html">About</a><a href="/welcome.html#request">Services</a><a href="/pricing" aria-current="page">Pricing</a>{#if $user}<a class="login" href="/">Back to Chat</a>{:else}<a class="login" href="/auth">Sign in ↗</a>{/if}</nav></div>
 <main class="pricing">
-    <nav>
-        <a href="/" class="brand">Justice On Call</a>
-        {#if $user}
-            <a href="/" class="login">Back to Chat</a>
-        {:else}
-            <a href="/auth" class="login">Sign in</a>
-        {/if}
-    </nav>
 
     <div class="content">
         <header>
@@ -101,7 +94,7 @@
 
         <footer>
             <p class="disclaimer">
-                Justice On Call is an AI-powered legal information,
+                AVA Workspace is an AI-powered legal information,
                 research and document preparation platform, not a
                 substitute for a licensed lawyer or paralegal.
                 Using this platform does not establish a lawyer-client
@@ -111,9 +104,9 @@
             </p>
 
             <p class="copyright">
-                © 2026 Justice On Call. All rights reserved.
+                © 2026 AVA Workspace. All rights reserved.
             </p>
-        </footer>
+        <div class="mia-policy-links" role="navigation" aria-label="Policies and contact"><a href="/about.html">About</a><a href="/terms.html">Terms of Use</a><a href="/privacy.html">Privacy Policy</a><a href="/disclaimer.html">Disclaimer</a><a href="/refunds.html">Refund Policy</a><a href="/welcome.html#request">Contact</a></div><div class="ava-parent">A SonicResume Group product</div></footer>
     </div>
 </main>
 
@@ -295,4 +288,17 @@
             font-size: 20px;
         }
     }
-</style>
+
+.mia-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;width:min(1000px,92%);margin:0 auto;padding:24px 0;background:white;color:#122038;font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+.mia-top a{color:inherit;text-decoration:none;white-space:nowrap}
+.mia-top .brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-1px;font-weight:720}
+.mia-top nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.mia-top a:hover,.mia-top a[aria-current]{color:#9c3805}
+.mia-top .login{display:inline-block;background:#152341;color:white;border-radius:10px;padding:10px 20px;font-size:16px;font-weight:600}
+.mia-top .login:hover{color:white;background:#9c3805}
+@media(max-width:680px){.mia-top nav{width:100%;gap:10px;font-size:14px}.mia-top .login{padding:8px 12px;font-size:14px}}
+
+.mia-policy-links{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;align-items:center;width:100%;flex:1 0 100%;padding:18px 0;margin:12px auto 0;border-top:1px solid #ecded6;font:500 15px/1.6 "Segoe UI",Arial,sans-serif}
+.mia-policy-links a{display:inline-block;padding:6px 0;color:#9c3805;text-decoration:none;white-space:nowrap}
+.mia-policy-links a:hover,.mia-policy-links a:focus-visible,.mia-policy-links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.ava-parent{width:100%;text-align:center;color:#526079;font:14px/1.5 "Segoe UI",Arial,sans-serif;padding:8px 0}@media(max-width:760px){.mia-top nav{width:100%;gap:10px;flex-wrap:wrap}}</style>
