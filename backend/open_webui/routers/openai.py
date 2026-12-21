@@ -1049,7 +1049,9 @@ def convert_responses_result(response: dict) -> dict:
     }
 
 
-@router.post('/chat/completions')
+from open_webui.routers.ava_billing import enforce_ava_access
+
+@router.post('/chat/completions', dependencies=[Depends(enforce_ava_access)])
 async def generate_chat_completion(
     request: Request,
     form_data: dict,

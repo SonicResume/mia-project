@@ -1,5 +1,87 @@
 <script lang="ts">
     import { user } from "$lib/stores";
+
+    import { onMount } from 'svelte';
+    import { WEBUI_API_BASE_URL } from '$lib/constants';
+
+    let busy = false;
+    let error = '';
+    let membership: any = null;
+
+    const planKeys: Record<string, string> = {
+        'One-Time': 'day',
+        'Monthly': 'monthly',
+        'Annual': 'annual'
+    };
+
+    async function refreshMembership() {
+        if (!localStorage.token) return;
+
+        try {
+            const res = await fetch(
+                `${WEBUI_API_BASE_URL}/billing/status`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.token}`
+                    }
+                }
+            );
+
+            if (!res.ok) throw Error('Billing status unavailable');
+
+            membership = await res.json();
+        } catch {
+            membership = null;
+        }
+    }
+
+    onMount(refreshMembership);
+
+    async function selectPlan(name: string) {
+        if (!localStorage.token) {
+            location.href = '/auth?redirect=%2Fpricing';
+            return;
+        }
+
+        if (name === 'Free') {
+            location.href = '/';
+            return;
+        }
+
+        if (busy || membership?.active) return;
+
+        busy = true;
+        error = '';
+
+        try {
+            const res = await fetch(
+                `${WEBUI_API_BASE_URL}/billing/checkout`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${localStorage.token}`
+                    },
+                    body: JSON.stringify({
+                        plan: planKeys[name]
+                    })
+                }
+            );
+
+            const data = await res.json();
+
+            if (!res.ok || !data.url) {
+                throw Error(data.detail || 'Checkout unavailable');
+            }
+
+            location.assign(data.url);
+        } catch (e) {
+            error = e instanceof Error ? e.message : 'Checkout unavailable';
+        } finally {
+            busy = false;
+        }
+    }
+
     const plans = [
         {
             name: 'Free',
@@ -66,7 +148,15 @@
             <p>AI Legal Assistance, Document Drafting, Translation &amp; Business Automation</p>
         </header>
 
-        <section class="plans">
+
+    {#if membership?.active}
+        <p role="status">Your paid AVA membership is active.</p>
+    {/if}
+    {#if error}
+        <p role="alert" style="color: #b91c1c">{error}</p>
+    {/if}
+    <section class="plans">
+
             {#each plans as plan}
                 <article>
                     <h2>{plan.name}</h2>
@@ -83,7 +173,12 @@
                         {/each}
                     </ul>
 
-                    <button class="subscribe" disabled>
+
+<button
+    class="subscribe"
+    disabled={busy || (plan.name !== 'Free' && membership?.active)}
+    on:click={() => selectPlan(plan.name)}
+>
                         {plan.button}
                     </button>
                 </article>

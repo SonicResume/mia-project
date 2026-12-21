@@ -1428,6 +1428,15 @@ app.include_router(retrieval.router, prefix='/api/v1/retrieval', tags=['retrieva
 app.include_router(configs.router, prefix='/api/v1/configs', tags=['configs'])
 
 app.include_router(auths.router, prefix='/api/v1/auths', tags=['auths'])
+
+from open_webui.routers import ava_billing
+
+app.include_router(
+    ava_billing.router,
+    prefix="/api/v1/billing",
+    tags=["AVA Billing"]
+)
+
 app.include_router(users.router, prefix='/api/v1/users', tags=['users'])
 
 
@@ -1667,8 +1676,8 @@ async def embeddings(request: Request, form_data: dict, user=Depends(get_verifie
     return await generate_embeddings(request, form_data, user)
 
 
-@app.post('/api/chat/completions')
-@app.post('/api/v1/chat/completions')  # Experimental: Compatibility with OpenAI API
+@app.post('/api/chat/completions', dependencies=[Depends(ava_billing.enforce_ava_access)])
+@app.post('/api/v1/chat/completions', dependencies=[Depends(ava_billing.enforce_ava_access)])  # Experimental: Compatibility with OpenAI API
 async def chat_completion(
     request: Request,
     form_data: dict,

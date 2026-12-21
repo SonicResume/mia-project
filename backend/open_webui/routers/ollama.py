@@ -877,8 +877,10 @@ class GenerateCompletionForm(BaseModel):
     keep_alive: Union[int, str | None] = None
 
 
-@router.post('/api/generate')
-@router.post('/api/generate/{url_idx}')
+from open_webui.routers.ava_billing import enforce_ava_access
+
+@router.post('/api/generate', dependencies=[Depends(enforce_ava_access)])
+@router.post('/api/generate/{url_idx}', dependencies=[Depends(enforce_ava_access)])
 async def generate_completion(
     request: Request,
     form_data: GenerateCompletionForm,
@@ -977,8 +979,8 @@ async def get_ollama_url(request: Request, model: str, url_idx: int | None = Non
     return url, url_idx
 
 
-@router.post('/api/chat')
-@router.post('/api/chat/{url_idx}')
+@router.post('/api/chat', dependencies=[Depends(enforce_ava_access)])
+@router.post('/api/chat/{url_idx}', dependencies=[Depends(enforce_ava_access)])
 async def generate_chat_completion(
     request: Request,
     form_data: dict,
@@ -1084,8 +1086,8 @@ class OpenAICompletionForm(BaseModel):
     model_config = ConfigDict(extra='allow')
 
 
-@router.post('/v1/completions')
-@router.post('/v1/completions/{url_idx}')
+@router.post('/v1/completions', dependencies=[Depends(enforce_ava_access)])
+@router.post('/v1/completions/{url_idx}', dependencies=[Depends(enforce_ava_access)])
 async def generate_openai_completion(
     request: Request,
     form_data: dict,
@@ -1137,8 +1139,8 @@ async def generate_openai_completion(
     )
 
 
-@router.post('/v1/chat/completions')
-@router.post('/v1/chat/completions/{url_idx}')
+@router.post('/v1/chat/completions', dependencies=[Depends(enforce_ava_access)])
+@router.post('/v1/chat/completions/{url_idx}', dependencies=[Depends(enforce_ava_access)])
 async def generate_openai_chat_completion(
     request: Request,
     form_data: dict,
