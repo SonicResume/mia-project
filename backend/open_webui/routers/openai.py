@@ -1400,7 +1400,7 @@ class ResponsesForm(BaseModel):
     previous_response_id: str | None = None
 
 
-@router.post('/responses')
+@router.post('/responses', dependencies=[Depends(enforce_ava_access)])
 async def responses(
     request: Request,
     form_data: ResponsesForm,

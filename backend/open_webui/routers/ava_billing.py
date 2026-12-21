@@ -90,3 +90,11 @@ def enforce_ava_access(user=Depends(get_verified_user)):
 
     if result.get("allowed") is not True:
         raise HTTPException(402, "AVA membership required")
+
+
+@router.post("/cancel")
+def cancel(user=Depends(get_verified_user)):
+    return billing_request(
+        "cancel",
+        {"user_id": user.id}
+    )

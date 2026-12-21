@@ -82,6 +82,40 @@
         }
     }
 
+
+    async function cancelSubscription() {
+        if (!confirm(
+            'Cancel automatic renewal? Your current paid access remains available until the end of the billing period.'
+        )) return;
+
+        busy = true;
+        error = '';
+
+        try {
+            const res = await fetch(
+                `${WEBUI_API_BASE_URL}/billing/cancel`,
+                {
+                    method: 'POST',
+                    headers: {
+                        Authorization: `Bearer ${localStorage.token}`
+                    }
+                }
+            );
+
+            const data = await res.json();
+
+            if (!res.ok || !data.ok) {
+                throw Error(data.detail || 'Unable to cancel subscription');
+            }
+
+            await refreshMembership();
+        } catch (e) {
+            error = e instanceof Error ? e.message : 'Cancellation failed';
+        } finally {
+            busy = false;
+        }
+    }
+
     const plans = [
         {
             name: 'Free',
@@ -155,6 +189,23 @@
     {#if error}
         <p role="alert" style="color: #b91c1c">{error}</p>
     {/if}
+
+    {#if membership?.cancelAtPeriodEnd}
+        <p role="status">
+            Automatic renewal is cancelled.
+        </p>
+    {:else if membership?.subscriptionStatus &&
+        !['canceled', 'incomplete_expired'].includes(membership.subscriptionStatus)}
+        <button
+            type="button"
+            class="subscribe"
+            disabled={busy}
+            on:click={cancelSubscription}
+        >
+            Cancel Subscription
+        </button>
+    {/if}
+
     <section class="plans">
 
             {#each plans as plan}

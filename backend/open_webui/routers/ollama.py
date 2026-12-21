@@ -1196,8 +1196,8 @@ async def generate_openai_chat_completion(
     )
 
 
-@router.post('/v1/messages')
-@router.post('/v1/messages/{url_idx}')
+@router.post('/v1/messages', dependencies=[Depends(enforce_ava_access)])
+@router.post('/v1/messages/{url_idx}', dependencies=[Depends(enforce_ava_access)])
 async def generate_anthropic_messages(
     request: Request,
     form_data: dict,
@@ -1254,8 +1254,8 @@ class ResponsesForm(BaseModel):
     model_config = ConfigDict(extra='allow')
 
 
-@router.post('/v1/responses')
-@router.post('/v1/responses/{url_idx}')
+@router.post('/v1/responses', dependencies=[Depends(enforce_ava_access)])
+@router.post('/v1/responses/{url_idx}', dependencies=[Depends(enforce_ava_access)])
 async def generate_responses(
     request: Request,
     form_data: ResponsesForm,
