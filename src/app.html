@@ -130,6 +130,15 @@ if (location.pathname === '/' && !location.search && !location.hash) {
         isolation: isolate;
     }
 
+    #splash-screen #logo,
+    #splash-screen #logo-her {
+        height: 12rem !important;
+        max-width: 75vw;
+        object-fit: contain;
+        z-index: 2;
+        opacity: 1;
+    }
+
     #splash-screen::before {
         content: "";
         position: absolute;
@@ -138,7 +147,7 @@ if (location.pathname === '/' && !location.search && !location.hash) {
         background-repeat: no-repeat;
         background-position: center;
         background-size: min(78vw, 680px, 78vh) auto;
-        opacity: 0.22;
+        opacity: 0.08;
         pointer-events: none;
         z-index: -1;
     }
