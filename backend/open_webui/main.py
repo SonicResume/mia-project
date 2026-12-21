@@ -739,6 +739,17 @@ async def lifespan(app: FastAPI):
     # Mark application as ready to accept traffic from a startup perspective.
     app.state.startup_complete = True
 
+
+    # AVA stale model cleanup
+    stale_id = "-ava--ontario-legal-specialist"
+    try:
+        stale_model = await Models.get_model_by_id(stale_id)
+        if stale_model is not None:
+            removed = await Models.delete_model_by_id(stale_id)
+            print(f"AVA stale model removed: {removed}")
+    except Exception:
+        print("AVA stale model cleanup failed.")
+
     yield
 
     # Shutdown: clean up shared resources
