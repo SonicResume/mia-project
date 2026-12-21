@@ -46,7 +46,7 @@
 					<img
 						id="logo"
 						crossorigin="anonymous"
-						src="{WEBUI_BASE_URL}/favicon.png"
+						src="/ava-icon.png?v=21"
 						class=" w-6 rounded-full"
 						alt="logo"
 					/>

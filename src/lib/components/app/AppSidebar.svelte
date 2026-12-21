@@ -55,7 +55,7 @@
 			}}
 		>
 			<img
-				src="{WEBUI_BASE_URL}/favicon.png"
+				src="/ava-icon.png?v=21"
 				class="size-10 {selected === '' ? 'rounded-2xl' : 'rounded-full'}"
 				alt="logo"
 				draggable="false"
