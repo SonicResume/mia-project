@@ -199,11 +199,38 @@
 						</div>
 					</div>
 
-					<div class="mb-2.5">
+					
+    <div id="ava-company-information"
+         class="mb-4 rounded-xl border border-orange-200 dark:border-gray-800 p-3">
+        <div class="text-sm font-semibold mb-1">AVA Workspace</div>
+        <p class="text-xs text-gray-500 mb-3">
+            Developed by SonicResume Group for Justice On Call.
+        </p>
+        <div class="flex flex-col gap-2 text-xs">
+            <a href="https://justiceoncall.ca/"
+               target="_blank" rel="noopener noreferrer"
+               class="text-orange-600 underline">Justice On Call</a>
+            <a href="https://www.sonicresume.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="text-orange-600 underline">SonicResume Group</a>
+            <a href="https://github.com/SonicResume/mia-project"
+               target="_blank" rel="noopener noreferrer"
+               class="text-orange-600 underline">AVA Workspace — GitHub Repository</a>
+        <a id="ava-upgrade-link"
+           href="/pricing"
+           class="mt-2 rounded-lg bg-[#C44B08] px-4 py-2.5
+                  text-center text-sm font-semibold text-white">
+            Upgrade AVA Workspace
+        </a>
+    
+        </div>
+    </div>
+
+    <div class="mb-2.5">
 						<div class="flex w-full justify-between items-center">
 							<div class="text-xs pr-2">
 								<div class="">
-									{$i18n.t('Help')}
+									Open WebUI — Upstream Help
 								</div>
 								<div class=" text-xs text-gray-500">
 									{$i18n.t('Discover how to use Justice On Call AI and seek support from the community.')}
@@ -249,7 +276,7 @@
 						<div class="flex w-full justify-between items-center">
 							<div class="text-xs pr-2">
 								<div class="">
-									{$i18n.t('License')}
+									Open WebUI — Software License
 								</div>
 
 								{#if $config?.license_metadata}
