@@ -79,8 +79,8 @@ if (location.pathname === '/' && !location.search && !location.hash) {
 				}
 
 				const preloadHref = document.documentElement.classList.contains('dark')
-					? '/splash-dark.png'
-					: '/splash.png';
+					? '/ava-logo.png'
+					: '/ava-logo.png';
 				const preload = document.createElement('link');
 				preload.rel = 'preload';
 				preload.as = 'image';
@@ -109,7 +109,7 @@ if (location.pathname === '/' && !location.search && !location.hash) {
 					'position: absolute; width: auto; height: 6rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
 				logo.loading = 'eager';
 				logo.fetchPriority = 'high';
-				logo.src = isDarkMode ? '/splash-dark.png' : '/splash.png';
+				logo.src = isDarkMode ? '/ava-logo.png' : '/ava-logo.png';
 
 				document.addEventListener('DOMContentLoaded', function () {
 					const splash = document.getElementById('splash-screen');
@@ -124,7 +124,26 @@ if (location.pathname === '/' && !location.search && !location.hash) {
 
                <title>AVA Workspace | AI Legal Assistant</title>
 		%sveltekit.head%
-	</head>
+	
+<style id="noah-startup-overlay">
+    #splash-screen {
+        isolation: isolate;
+    }
+
+    #splash-screen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url('/noah-startup-icon.png');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: min(78vw, 680px, 78vh) auto;
+        opacity: 0.22;
+        pointer-events: none;
+        z-index: -1;
+    }
+</style>
+</head>
 
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
@@ -156,7 +175,7 @@ if (location.pathname === '/' && !location.search && !location.hash) {
 				<img
 					id="logo-her"
 					style="width: auto; height: 13rem"
-					src="/splash.png"
+					src="/ava-logo.png"
 					loading="eager"
 					fetchpriority="high"
 					class="animate-pulse-fast"
