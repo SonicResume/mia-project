@@ -1,4 +1,5 @@
 <script lang="ts">
+import ProfileImage from '$lib/components/chat/Messages/ProfileImage.svelte';
 	import { createEventDispatcher, getContext, onMount, tick } from 'svelte';
 
 	import { goto } from '$app/navigation';
@@ -127,11 +128,7 @@
 			{#if profile}
 				<div class=" flex gap-3.5 w-full p-2.5 items-center">
 					<div class=" items-center flex shrink-0">
-						<img
-							src={`${WEBUI_API_BASE_URL}/users/${$user?.id}/profile/image`}
-							class=" size-10 object-cover rounded-full"
-							alt="profile"
-						/>
+						<ProfileImage src={`${WEBUI_API_BASE_URL}/users/${$user?.id}/profile/image`} className=" size-10 object-cover rounded-full" />
 					</div>
 
 					<div class=" flex flex-col w-full flex-1">

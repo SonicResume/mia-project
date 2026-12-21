@@ -76,7 +76,7 @@
 				? ' -mt-1'
 				: 'text-center items-center justify-center'}  self-start text-gray-600 dark:text-gray-400"
 		>
-			{$WEBUI_NAME}
+			AVA Workspace · Developed by SonicResume Group for Justice On Call
 		</div>
 	{/if}
 </div>
