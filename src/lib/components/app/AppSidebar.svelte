@@ -68,4 +68,11 @@
 			<Plus className="size-4" strokeWidth="2" />
 		</button>
 	</div> -->
+  <details class="relative">
+  <summary class="cursor-pointer">Free Apps</summary>
+  <div class="absolute right-0 z-50 w-48 rounded-lg border bg-white p-3 text-slate-900 shadow-lg">
+    <a class="block py-2" href="https://noah-invoice.vercel.app" target="_blank" rel="noopener noreferrer">NOAH Invoice</a>
+    <a class="block py-2" href="https://aura-maze-games.vercel.app" target="_blank" rel="noopener noreferrer">Aura Games</a>
+  </div>
+</details>
 </nav>
