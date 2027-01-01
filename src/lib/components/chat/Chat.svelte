@@ -1231,6 +1231,14 @@
             );
         }
 
+        const avaModelId = availableModels.find(
+            (id) => id === 'ava-legal:latest'
+        ) ?? availableModels.find(
+            (id) => id === 'ava-ontario-legal-specialist:latest'
+        );
+
+        selectedModels = avaModelId ? [avaModelId] : [''];
+
         if (selectedModels.length === 0) {
             selectedModels = [''];
         }
